@@ -79,8 +79,10 @@ export function PartRig({ id, children }: PartRigProps) {
   useFrame((_, delta) => {
     const tw = tween.current
     if (tw.t >= 1) return
-    // Con render bajo demanda, el primer cuadro tras una pausa trae un delta enorme.
-    const dt = Math.min(delta, 1 / 30)
+    // Con render bajo demanda, el primer cuadro tras una pausa trae un delta
+    // enorme. El tope es holgado para que en equipos lentos la animación no se
+    // alargue: a 10 cuadros por segundo sigue durando lo mismo.
+    const dt = Math.min(delta, 0.1)
     if (reduced) tw.t = 1
     else if (tw.wait > 0) tw.wait -= dt
     else tw.t = Math.min(1, tw.t + dt / DURATION)

@@ -355,7 +355,7 @@ revisión manual en navegador antes de continuar.
 | +----------------+ +---------------+ |
 | | PC de          | | Portátil      | |
 | | escritorio     | | (próximamente | |
-| |                | |  en v1.0)     | |
+| |                | |  en v1.1)     | |
 | +----------------+ +---------------+ |
 |                                      |
 | ( ) Mantenimiento preventivo         |

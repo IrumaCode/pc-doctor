@@ -56,6 +56,8 @@ const FRONT: Vec3 = [0, 0, -1]
 
 type PartData = Omit<PartSpec, 'id'>
 
+// Los cuatro cables salen a distancias escalonadas para que sus nombres no se
+// encimen en la vista explosionada.
 const data: Record<PartId, PartData> = {
   'side-panel': {
     home: [0.106, 0.225, 0],
@@ -84,33 +86,33 @@ const data: Record<PartId, PartData> = {
   'cable-pcie': {
     home: [0.055, 0.17, -0.03],
     axis: X,
-    travel: 1.06,
+    travel: 1.19,
     radius: 0.1,
-    label: [0, 0.1, -0.02],
+    label: [0, 0.13, -0.02],
     blockedBy: [],
   },
   'cable-atx': {
     home: [-0.02, 0.2, -0.07],
     axis: X,
-    travel: 1.06,
+    travel: 1.07,
     radius: 0.14,
-    label: [0, 0.03, -0.06],
+    label: [0, -0.02, -0.06],
     blockedBy: [],
   },
   'cable-eps': {
     home: [-0.09, 0.3, -0.058],
     axis: X,
-    travel: 1.06,
+    travel: 1.31,
     radius: 0.2,
-    label: [0, 0.15, 0.03],
+    label: [0, 0.1, 0.03],
     blockedBy: [],
   },
   'cable-sata': {
     home: [-0.055, 0.1, -0.04],
     axis: X,
-    travel: 1.06,
+    travel: 0.95,
     radius: 0.07,
-    label: [0, -0.06, -0.03],
+    label: [0, -0.07, -0.03],
     blockedBy: [],
   },
   gpu: {
@@ -132,7 +134,7 @@ const data: Record<PartId, PartData> = {
   'ram-a': {
     home: [-0.068, 0.34, 0.008],
     axis: X,
-    travel: 0.29,
+    travel: 0.27,
     radius: 0.08,
     label: [0, 0.085, 0],
     blockedBy: [],
@@ -140,15 +142,15 @@ const data: Record<PartId, PartData> = {
   'ram-b': {
     home: [-0.068, 0.34, -0.016],
     axis: X,
-    travel: 0.35,
+    travel: 0.44,
     radius: 0.08,
-    label: [0, 0.085, 0],
+    label: [0, 0.15, 0],
     blockedBy: [],
   },
   cpu: {
     home: [-0.087, 0.34, 0.09],
     axis: X,
-    travel: 0.17,
+    travel: 0.55,
     radius: 0.05,
     label: [0, 0.04, 0],
     blockedBy: ['cooler'],
