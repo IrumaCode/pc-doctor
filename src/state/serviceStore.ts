@@ -49,6 +49,8 @@ export interface ServiceState {
   setTool: (tool: ToolId | null) => void
   setHoldBlades: (hold: boolean) => void
   restart: (scenarioId?: string) => void
+  /** Retoma un servicio guardado, con el reloj donde quedó. */
+  resume: (scenarioId: string, sim: SimulationState) => void
 }
 
 export function readingKey(reading: Reading): string {
@@ -101,4 +103,11 @@ export const useServiceStore = create<ServiceState>((set, get) => ({
   setTool: (tool) => set({ tool }),
   setHoldBlades: (holdBlades) => set({ holdBlades }),
   restart: (scenarioId = get().scenarioId) => set(fresh(scenarioId)),
+  resume: (scenarioId, sim) =>
+    set({
+      ...fresh(scenarioId),
+      sim,
+      screen: initialScreen(sim),
+      startedAt: clock() - sim.session.elapsedMs,
+    }),
 }))

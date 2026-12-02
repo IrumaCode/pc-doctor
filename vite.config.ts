@@ -3,6 +3,12 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    // La escena 3D (three, react-three) va en un solo archivo que se carga en
+    // diferido, después de pintar la interfaz. Separarlo más hace que la
+    // agrupación arrastre React a ese archivo y obliga a precargarlo.
+    chunkSizeWarningLimit: 1200,
+  },
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],

@@ -26,3 +26,10 @@ export function orderNumber(scenarioId: string): string {
   const index = Math.max(0, ORDERS.findIndex((s) => s.id === scenarioId))
   return String(42 + index).padStart(4, '0')
 }
+
+/** Si la orden de servicio final está a la vista. Se abre sola al terminar. */
+export const useOrderView = create<OrdersDialog>((set) => ({
+  open: false,
+  show: () => set({ open: true }),
+  hide: () => set({ open: false }),
+}))

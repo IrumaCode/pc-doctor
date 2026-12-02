@@ -40,7 +40,7 @@ function ViewToggle() {
   const setMode = useViewStore((s) => s.setMode)
 
   return (
-    <div className={styles.toggle} role="group" aria-label={m.view.label}>
+    <div className={styles.toggle} role="group" aria-label={m.view.label} data-tour="view">
       {MODES.map((value) => (
         <button
           key={value}
@@ -102,7 +102,7 @@ export function Stage() {
   const m = useMessages()
 
   return (
-    <section className={styles.stage} aria-label={m.scene.label}>
+    <section className={styles.stage} aria-label={m.scene.label} data-tour="scene">
       <div
         className={styles.viewport}
         role="application"

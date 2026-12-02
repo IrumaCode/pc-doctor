@@ -2,7 +2,7 @@ import { CAUSES, buildReport, type CauseId } from '../engine'
 import { useMessages } from '../i18n'
 import { useServiceStore } from '../state/serviceStore'
 import { formatTime, targetName } from './labels'
-import { useOrdersDialog } from './orders'
+import { useOrderView, useOrdersDialog } from './orders'
 import styles from './Summary.module.css'
 
 /** Cierre del servicio. La orden de servicio rosada llega en la fase 6. */
@@ -12,12 +12,16 @@ export function Summary() {
   const sim = useServiceStore((state) => state.sim)
   const restart = useServiceStore((state) => state.restart)
   const showOrders = useOrdersDialog((state) => state.show)
+  const showOrder = useOrderView((state) => state.show)
   const report = buildReport(sim)
   const sensors = Object.keys(report.temps.after ?? report.temps.before ?? {})
 
   return (
     <div className={styles.summary}>
       <h2>{report.status === 'failed' ? s.failedTitle : s.title}</h2>
+      <button type="button" className={styles.restart} onClick={showOrder}>
+        {m.service.serviceOrder.view}
+      </button>
       <dl className={styles.figures}>
         <div>
           <dt>{s.score}</dt>
@@ -85,7 +89,7 @@ export function Summary() {
       </section>
 
       <div className={styles.actions}>
-        <button type="button" className={styles.restart} onClick={showOrders}>
+        <button type="button" className={styles.again} onClick={showOrders}>
           {m.service.orders.open}
         </button>
         <button type="button" className={styles.again} onClick={() => restart()}>

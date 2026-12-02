@@ -14,6 +14,8 @@ export interface Messages {
   app: {
     name: string
     language: string
+    /** Título de la pestaña del navegador. */
+    title: string
   }
   scene: {
     label: string

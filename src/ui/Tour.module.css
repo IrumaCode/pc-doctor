@@ -1,0 +1,96 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* Marco cobre alrededor de la zona que se explica, con el resto atenuado. */
+.ring {
+  position: fixed;
+  border: 2px solid var(--cobre);
+  border-radius: var(--radio);
+  box-shadow: 0 0 0 100vmax rgb(22 35 46 / 0.35);
+  transition:
+    top 300ms var(--salida),
+    left 300ms var(--salida),
+    width 300ms var(--salida),
+    height 300ms var(--salida);
+}
+
+.card {
+  position: fixed;
+  display: grid;
+  gap: var(--e-2);
+  padding: var(--e-4);
+  border: 1px solid var(--tinta);
+  border-radius: var(--radio);
+  background: var(--lamina-clara);
+  box-shadow: 0 12px 28px -12px rgb(22 35 46 / 0.6);
+  pointer-events: auto;
+  transition:
+    top 300ms var(--salida),
+    left 300ms var(--salida);
+}
+
+.progress {
+  color: var(--tinta-media);
+  font-family: var(--fuente-rotulo);
+  font-size: var(--t-menor);
+}
+
+.title {
+  font-size: var(--t-1);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin-top: var(--e-1);
+}
+
+.skip {
+  margin-right: auto;
+  min-height: var(--toque);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta-media);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.primary,
+.secondary {
+  min-height: var(--toque);
+  padding: 0 var(--e-3);
+  border-radius: var(--radio);
+  font-family: var(--fuente-rotulo);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  border: 0;
+  background: var(--azul-tapete);
+  color: var(--lamina);
+}
+
+.primary:hover {
+  background: var(--azul-hondo);
+}
+
+.secondary {
+  border: 1px solid var(--borde);
+  background: none;
+}
+
+.secondary:hover {
+  background: var(--lamina-honda);
+}

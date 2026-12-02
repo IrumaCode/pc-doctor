@@ -28,7 +28,7 @@ export function ToolTray() {
   }
 
   return (
-    <div className={styles.tray}>
+    <div className={styles.tray} data-tour="tools">
       <div
         className={styles.tools}
         role="radiogroup"

@@ -178,7 +178,7 @@ export function PartCard() {
   const status = useServiceStore((s) => s.sim.session.status)
 
   return (
-    <aside className={styles.panel} aria-labelledby="ficha-titulo">
+    <aside className={styles.panel} aria-labelledby="ficha-titulo" data-tour="card">
       <p className="visually-hidden" role="status">
         {selectedId ? `${m.card.selectedPrefix} ${m.parts[selectedId].name}` : ''}
       </p>

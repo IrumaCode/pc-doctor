@@ -105,7 +105,35 @@ export interface ServiceMessages {
     empty: string
     note: string
   }
+  welcome: {
+    tagline: string
+    question: string
+    machine: string
+    desktop: string
+    laptop: string
+    laptopSoon: string
+    mode: string
+    preventive: string
+    preventiveHint: string
+    corrective: string
+    correctiveHint: string
+    start: string
+    resume: string
+    tour: string
+    home: string
+    help: string
+  }
+  tour: {
+    label: string
+    stops: Record<'scene' | 'tools' | 'card' | 'steps' | 'view', { title: string; body: string }>
+    next: string
+    back: string
+    skip: string
+    done: string
+    progress: (current: number, total: number) => string
+  }
   orders: {
+    best: (score: number, time: string) => string
     open: string
     title: string
     intro: string
@@ -136,6 +164,29 @@ export interface ServiceMessages {
     artifacts: string
     desktop: string
     beeps: Record<BeepCode, string>
+  }
+  serviceOrder: {
+    heading: string
+    copy: string
+    machine: string
+    machineDesktop: string
+    reason: string
+    diagnosis: string
+    work: string
+    noWork: string
+    notes: string
+    noNotes: string
+    time: string
+    score: string
+    temps: (sensor: string, before: string, after: string) => string
+    delivered: string
+    failed: string
+    view: string
+    close: string
+    share: string
+    copied: string
+    print: string
+    another: string
   }
   summary: {
     title: string

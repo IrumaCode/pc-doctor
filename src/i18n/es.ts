@@ -5,6 +5,7 @@ export const es: Messages = {
   app: {
     name: 'PC Doctor',
     language: 'Idioma',
+    title: 'PC Doctor · Simulador de mantenimiento de computadores',
   },
   scene: {
     label: 'Escena 3D del computador sobre el banco de trabajo',

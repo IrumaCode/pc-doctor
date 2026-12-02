@@ -86,11 +86,7 @@ function Intro() {
   return null
 }
 
-interface WorkbenchProps {
-  onReady?: () => void
-}
-
-export default function Workbench({ onReady }: WorkbenchProps) {
+export default function Workbench() {
   const [dpr, setDpr] = useState<number | [number, number]>([1, 2])
   const select = useViewStore((s) => s.select)
 
@@ -107,7 +103,6 @@ export default function Workbench({ onReady }: WorkbenchProps) {
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       onCreated={({ gl }) => {
         gl.toneMapping = NeutralToneMapping
-        onReady?.()
       }}
       onPointerMissed={() => select(null)}
     >

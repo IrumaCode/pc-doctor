@@ -22,7 +22,7 @@ export function Sidebar() {
   }
 
   return (
-    <div className={styles.sidebar}>
+    <div className={styles.sidebar} data-tour="steps">
       <div className={styles.tabs} role="tablist" aria-label={m.service.tabs.label} onKeyDown={onKeyDown}>
         {TABS.map((t, i) => (
           <button

@@ -85,7 +85,14 @@
 }
 
 .symptom {
+  display: grid;
   font-weight: 500;
+}
+
+.best {
+  color: var(--verde-fr4);
+  font-size: var(--t-menor);
+  font-weight: 600;
 }
 
 .kind {

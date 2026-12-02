@@ -5,6 +5,10 @@ import { useServiceStore } from './state/serviceStore'
 import { useViewStore } from './state/viewStore'
 import { formatTime } from './ui/labels'
 import { NewOrderDialog } from './ui/NewOrderDialog'
+import { ServiceOrder } from './ui/ServiceOrder'
+import { Tour } from './ui/Tour'
+import { Welcome } from './ui/Welcome'
+import { useOnboarding } from './state/onboardingStore'
 import { orderNumber, useOrdersDialog } from './ui/orders'
 import { PartCard } from './ui/PartCard'
 import { Sidebar } from './ui/Sidebar'
@@ -88,10 +92,13 @@ export function App() {
   const m = useMessages()
   const locale = useLocaleStore((s) => s.locale)
   const select = useViewStore((s) => s.select)
+  const openWelcome = useOnboarding((s) => s.openWelcome)
+  const startTour = useOnboarding((s) => s.startTour)
 
   useEffect(() => {
     document.documentElement.lang = locale
-  }, [locale])
+    document.title = m.app.title
+  }, [locale, m.app.title])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -105,14 +112,19 @@ export function App() {
     <div className={styles.app}>
       <header className={styles.header}>
         <h1 className={styles.brand}>
-          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
-            <rect x="1" y="1" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" />
-            <path d="M7 1v3M13 1v3M7 16v3M13 16v3M1 7h3M1 13h3M16 7h3M16 13h3" stroke="currentColor" strokeWidth="1.5" />
-            <rect x="7" y="7" width="6" height="6" fill="var(--cobre)" />
-          </svg>
-          {m.app.name}
+          <button type="button" className={styles.home} onClick={openWelcome} title={m.service.welcome.home}>
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+              <rect x="1" y="1" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M7 1v3M13 1v3M7 16v3M13 16v3M1 7h3M1 13h3M16 7h3M16 13h3" stroke="currentColor" strokeWidth="1.5" />
+              <rect x="7" y="7" width="6" height="6" fill="var(--cobre)" />
+            </svg>
+            {m.app.name}
+          </button>
         </h1>
         <OrderBar />
+        <button type="button" className={styles.help} onClick={startTour}>
+          {m.service.welcome.help}
+        </button>
         <LanguageSwitch />
       </header>
       <main className={styles.work}>
@@ -124,6 +136,9 @@ export function App() {
         <PartCard />
       </main>
       <NewOrderDialog />
+      <ServiceOrder />
+      <Welcome />
+      <Tour />
     </div>
   )
 }

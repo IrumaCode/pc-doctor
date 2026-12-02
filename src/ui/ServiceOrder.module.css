@@ -1,0 +1,214 @@
+.dialog {
+  width: min(30rem, calc(100% - 2 * var(--e-4)));
+  max-height: calc(100dvh - 2 * var(--e-4));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  overflow: visible;
+}
+
+.dialog::backdrop {
+  background: rgb(22 35 46 / 0.45);
+}
+
+/* Papel químico rosado de la copia del cliente, con renglones impresos. */
+.paper {
+  position: relative;
+  display: grid;
+  gap: var(--e-4);
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  padding: var(--e-5) var(--e-5) var(--e-6);
+  border-radius: 2px;
+  background: var(--rosa-orden);
+  box-shadow: 0 18px 40px -16px rgb(22 35 46 / 0.55);
+}
+
+.head {
+  display: grid;
+  gap: 2px;
+  padding-bottom: var(--e-3);
+  border-bottom: 2px solid var(--tinta);
+}
+
+.head h2 {
+  font-size: var(--t-2);
+  letter-spacing: 0.02em;
+}
+
+.number {
+  font-family: 'Courier Prime', ui-monospace, monospace;
+  font-weight: 400;
+}
+
+.copy {
+  font-family: var(--fuente-rotulo);
+  font-size: var(--t-menor);
+}
+
+.paper h3 {
+  margin-bottom: var(--e-1);
+  font-size: var(--t-base);
+}
+
+/* Campos del formulario: rótulo impreso y valor escrito a máquina. */
+.fields {
+  display: grid;
+  gap: var(--e-2);
+  margin: 0;
+}
+
+.fields div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--e-2);
+  padding-bottom: 2px;
+  border-bottom: 1px dotted rgb(22 35 46 / 0.45);
+}
+
+.fields dt {
+  font-family: var(--fuente-rotulo);
+  font-weight: 600;
+}
+
+.fields dd,
+.lines,
+.filled,
+.totals dd,
+.temps {
+  font-family: 'Courier Prime', ui-monospace, monospace;
+}
+
+.lines {
+  display: grid;
+  gap: 2px;
+}
+
+.lines li::before {
+  content: '- ';
+}
+
+.foot {
+  display: grid;
+  gap: var(--e-3);
+  padding-top: var(--e-3);
+  border-top: 2px solid var(--tinta);
+}
+
+.totals {
+  display: flex;
+  gap: var(--e-6);
+  margin: 0;
+}
+
+.totals dt {
+  font-family: var(--fuente-rotulo);
+  font-size: var(--t-menor);
+  font-weight: 600;
+}
+
+.totals dd {
+  font-size: var(--t-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.temps {
+  display: grid;
+  gap: 2px;
+  font-size: var(--t-menor);
+}
+
+/* Sello de goma: azul del taller, rojo solo si el servicio falló. */
+.stamp {
+  justify-self: end;
+  margin-top: calc(-1 * var(--e-2));
+  padding: var(--e-1) var(--e-3);
+  border: 3px double var(--azul-tapete);
+  border-radius: 4px;
+  color: var(--azul-tapete);
+  font-family: var(--fuente-rotulo);
+  font-size: var(--t-1);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-7deg);
+  animation: stamp 260ms var(--salida) both;
+}
+
+.stamp[data-failed] {
+  border-color: #b3261e;
+  color: #b3261e;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-7deg) scale(1.35);
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+}
+
+.primary,
+.secondary,
+.close {
+  min-height: var(--toque);
+  padding: 0 var(--e-4);
+  border-radius: var(--radio);
+  font-family: var(--fuente-rotulo);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  border: 0;
+  background: var(--azul-tapete);
+  color: var(--lamina);
+}
+
+.primary:hover {
+  background: var(--azul-hondo);
+}
+
+.secondary,
+.close {
+  border: 1px solid var(--lamina);
+  background: var(--lamina);
+}
+
+.secondary:hover,
+.close:hover {
+  background: var(--lamina-honda);
+}
+
+.close {
+  margin-left: auto;
+}
+
+.status {
+  flex-basis: 100%;
+  min-height: 1.2em;
+  color: var(--lamina);
+  font-weight: 500;
+}
+
+/* Al imprimir solo sale el papel, sin botones ni el resto de la app. */
+@media print {
+  .buttons {
+    display: none;
+  }
+
+  .paper {
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+  }
+}
