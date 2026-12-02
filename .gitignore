@@ -9,3 +9,6 @@ CLAUDE.md
 .claude/
 skills-lock.json
 .impeccable/
+
+# Contexto de producto para el asistente de diseño: queda local
+PRODUCT.md
