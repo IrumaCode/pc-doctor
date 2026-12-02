@@ -8,6 +8,7 @@ import {
   type SimulationState,
   type ToolId,
 } from '../engine'
+import { initialScreen, nextScreen, type Screen } from './screen'
 
 // Envoltura del motor para la interfaz. El store no decide nada: manda la
 // acción al motor, guarda el estado que vuelve y deja los eventos a la vista.
@@ -38,6 +39,8 @@ export interface ServiceState {
   feed: FeedEntry[]
   /** Última lectura de cada tipo y objetivo. */
   readings: Record<string, Reading>
+  /** Lo que muestra el monitor del cliente. */
+  screen: Screen
   /** Herramienta en la mano; `null` son las manos. */
   tool: ToolId | null
   /** Sujetar las aspas al soplar un ventilador. */
@@ -61,9 +64,11 @@ export function readingKey(reading: Reading): string {
 let nextId = 1
 
 function fresh(scenarioId: string) {
+  const sim = createScenario('desktop', scenarioId)
   return {
     scenarioId,
-    sim: createScenario('desktop', scenarioId),
+    sim,
+    screen: initialScreen(sim),
     startedAt: clock(),
     feed: [],
     readings: {},
@@ -76,7 +81,7 @@ export const useServiceStore = create<ServiceState>((set, get) => ({
   ...fresh(DEFAULT_SCENARIO),
 
   dispatch: (input) => {
-    const { sim, startedAt, feed, readings } = get()
+    const { sim, startedAt, feed, readings, screen } = get()
     const at = Math.max(0, Math.round(clock() - startedAt))
     const { state, events } = simulate(sim, { ...input, at })
     const nextReadings = { ...readings }
@@ -86,6 +91,7 @@ export const useServiceStore = create<ServiceState>((set, get) => ({
     const entries = events.map((event) => ({ id: nextId++, event }))
     set({
       sim: state,
+      screen: nextScreen(screen, events, state),
       feed: [...feed, ...entries].slice(-FEED_LIMIT),
       readings: nextReadings,
     })

@@ -170,7 +170,7 @@
     grid-template-columns: 13rem minmax(0, 1fr) 18rem;
   }
 
-  .reason {
+  .symptom {
     display: none;
   }
 }
@@ -188,8 +188,11 @@
   }
 
   .reason {
-    display: block;
     font-size: var(--t-menor);
+  }
+
+  .symptom {
+    display: inline;
   }
 
   .work {

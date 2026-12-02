@@ -1,5 +1,8 @@
 import type {
+  BeepCode,
   BlockReason,
+  CauseId,
+  EvidenceId,
   Finding,
   PenaltyCode,
   Severity,
@@ -52,6 +55,7 @@ export interface ServiceMessages {
     blowHolding: string
     connectTo: Record<'cpu-fan' | 'sys-fan', string>
     replaceFan: string
+    inspectExternal: Record<'mains' | 'monitor', string>
   }
   screws: {
     title: string
@@ -101,8 +105,42 @@ export interface ServiceMessages {
     empty: string
     note: string
   }
+  orders: {
+    open: string
+    title: string
+    intro: string
+    preventive: string
+    corrective: string
+    start: string
+    cancel: string
+    warning: string
+  }
+  diagnosis: {
+    title: string
+    evidence: string
+    noEvidence: string
+    evidenceNames: Record<EvidenceId, string>
+    inspected: (part: string) => string
+    cause: string
+    causes: Record<CauseId, string>
+    submit: string
+    done: (cause: string) => string
+    hint: string
+  }
+  screen: {
+    title: string
+    off: string
+    noSignal: string
+    noImage: (beep: string) => string
+    fanWarning: string
+    artifacts: string
+    desktop: string
+    beeps: Record<BeepCode, string>
+  }
   summary: {
     title: string
+    diagnosis: string
+    attempts: (n: number) => string
     failedTitle: string
     score: string
     time: string

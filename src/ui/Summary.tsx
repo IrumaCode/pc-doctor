@@ -1,7 +1,8 @@
-import { buildReport } from '../engine'
+import { CAUSES, buildReport, type CauseId } from '../engine'
 import { useMessages } from '../i18n'
 import { useServiceStore } from '../state/serviceStore'
 import { formatTime, targetName } from './labels'
+import { useOrdersDialog } from './orders'
 import styles from './Summary.module.css'
 
 /** Cierre del servicio. La orden de servicio rosada llega en la fase 6. */
@@ -10,6 +11,7 @@ export function Summary() {
   const s = m.service.summary
   const sim = useServiceStore((state) => state.sim)
   const restart = useServiceStore((state) => state.restart)
+  const showOrders = useOrdersDialog((state) => state.show)
   const report = buildReport(sim)
   const sensors = Object.keys(report.temps.after ?? report.temps.before ?? {})
 
@@ -26,6 +28,18 @@ export function Summary() {
           <dd>{formatTime(report.elapsedMs)}</dd>
         </div>
       </dl>
+
+      {report.mode === 'corrective' && (
+        <section>
+          <h3>{s.diagnosis}</h3>
+          <p>
+            {report.diagnosis && (CAUSES as readonly string[]).includes(report.diagnosis)
+              ? m.service.diagnosis.causes[report.diagnosis as CauseId]
+              : '—'}{' '}
+            <span className={styles.points}>({s.attempts(report.diagnosisAttempts)})</span>
+          </p>
+        </section>
+      )}
 
       {sensors.length > 0 && (
         <section>
@@ -70,9 +84,14 @@ export function Summary() {
         )}
       </section>
 
-      <button type="button" className={styles.restart} onClick={() => restart()}>
-        {m.service.restart}
-      </button>
+      <div className={styles.actions}>
+        <button type="button" className={styles.restart} onClick={showOrders}>
+          {m.service.orders.open}
+        </button>
+        <button type="button" className={styles.again} onClick={() => restart()}>
+          {m.service.restart}
+        </button>
+      </div>
     </div>
   )
 }

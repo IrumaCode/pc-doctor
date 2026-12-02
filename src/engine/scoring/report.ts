@@ -28,6 +28,8 @@ export interface ServiceReport {
   status: ServiceStatus
   symptom: string
   diagnosis: string | null
+  /** Veces que se declaró una causa, contando las equivocadas. */
+  diagnosisAttempts: number
   work: { verb: Verb; target: string }[]
   observations: Penalty[]
   elapsedMs: number
@@ -56,6 +58,7 @@ export function buildReport(state: SimulationState): ServiceReport {
     status: session.status,
     symptom: scenario.symptom,
     diagnosis: session.diagnosis,
+    diagnosisAttempts: session.log.filter((e) => e.verb === 'diagnose' && e.outcome === 'done').length,
     work,
     observations: [...session.penalties],
     elapsedMs: session.elapsedMs,

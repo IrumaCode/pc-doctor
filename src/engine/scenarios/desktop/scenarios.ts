@@ -1,3 +1,4 @@
+import type { CauseId } from '../../model/codes'
 import type { Check, ComponentPatch, ScenarioSetup, ScenarioSpec, StepSpec } from '../../model/scenario'
 import { SIDE_PANEL } from './machine'
 
@@ -147,7 +148,7 @@ interface CorrectiveSpec {
   id: string
   setup: ScenarioSetup
   faulty: string[]
-  cause: string
+  cause: CauseId
   evidence: string[]
   /** Estado del hardware una vez reparado. */
   repair: Check[]

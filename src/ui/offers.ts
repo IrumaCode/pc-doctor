@@ -12,6 +12,7 @@ import type {
 
 export interface OfferLabel {
   verb: Verb
+  external?: 'mains' | 'monitor'
   on?: boolean
   header?: FanHeader
   part?: 'fan'
@@ -50,6 +51,13 @@ export function machineOffers(sim: SimulationState, tool: ToolId | null): Offer[
       list.push(offer(power.mainsConnected ? 'unplug' : 'plug-in', m, null))
       list.push(offer('drain', m, null))
       if (session.esdStrapOn) list.push(offer('remove-strap', m, null))
+      // Descartar lo de afuera es parte de diagnosticar una falla.
+      if (session.mode === 'corrective') {
+        list.push(
+          offer('inspect', 'mains', null, { label: { external: 'mains' } }),
+          offer('inspect', 'monitor', null, { label: { external: 'monitor' } }),
+        )
+      }
       return list
     }
     case 'esd-strap':
@@ -134,6 +142,11 @@ export function targetOffers(
     default:
       return []
   }
+}
+
+/** Declarar la causa de la falla. No depende de la herramienta en la mano. */
+export function diagnoseAction(cause: string): Omit<Action, 'at'> {
+  return { verb: 'diagnose', target: 'machine', tool: null, options: { cause } }
 }
 
 export interface ScrewOffer extends Offer {

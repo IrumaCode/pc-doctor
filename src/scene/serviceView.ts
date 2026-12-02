@@ -7,6 +7,8 @@ import { PARTS, type PartId } from './catalog'
 
 /** Cuánto se separa un cable desconectado de su conector. */
 export const CABLE_GAP = 0.03
+/** Cuánto asoma una pieza mal asentada fuera de su ranura. */
+export const UNSEATED_GAP = 0.006
 
 /** Distancia por su eje a la que descansa una pieza según el estado físico. */
 export function restingLift(sim: SimulationState, id: PartId): number {
@@ -16,6 +18,8 @@ export function restingLift(sim: SimulationState, id: PartId): number {
   if (!c) return 0
   if (!c.installed) return travel
   if (c.kind === 'cable' && !c.connected) return Math.min(travel, CABLE_GAP)
+  // Además del ladeo que dibuja la pieza, asoma un poco fuera de su ranura.
+  if (!c.seated) return Math.min(travel, UNSEATED_GAP)
   return 0
 }
 

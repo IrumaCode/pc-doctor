@@ -127,10 +127,31 @@ describe('informe de servicio', () => {
       symptom: 'symptom.e2',
       diagnosis: 'ram-unseated',
       score: 95,
+      diagnosisAttempts: 1,
       work: [{ verb: 'reseat', target: 'ram-b' }],
       temps: { before: null, after: null },
     })
     expect(report.observations.map((p) => p.code)).toEqual(['no-esd-strap'])
     expect(report.elapsedMs).toBeGreaterThan(0)
+  })
+})
+
+describe('catálogo de causas', () => {
+  it('cada correctivo declara una causa del catálogo y el preventivo ninguna', async () => {
+    const { CAUSES } = await import('./model/codes')
+    for (const id of listScenarios('desktop')) {
+      const { diagnosis, mode } = createScenario('desktop', id).scenario
+      if (mode === 'preventive') expect(diagnosis).toBeNull()
+      else expect(CAUSES).toContain(diagnosis?.cause)
+    }
+  })
+
+  it('cuenta los intentos de diagnóstico, también los equivocados', () => {
+    const { state } = play(createScenario('desktop', 'e2'), [
+      a('diagnose', 'machine', null, { cause: 'os-corruption' }),
+      a('power-on'),
+      a('diagnose', 'machine', null, { cause: 'ram-unseated' }),
+    ])
+    expect(buildReport(state).diagnosisAttempts).toBe(2)
   })
 })

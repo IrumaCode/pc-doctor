@@ -36,10 +36,10 @@ export function Desktop() {
         <Cpu />
       </PartRig>
       <PartRig id="ram-a">
-        <Ram z={PARTS['ram-a'].home[2]} />
+        <Ram id="ram-a" z={PARTS['ram-a'].home[2]} />
       </PartRig>
       <PartRig id="ram-b">
-        <Ram z={PARTS['ram-b'].home[2]} />
+        <Ram id="ram-b" z={PARTS['ram-b'].home[2]} />
       </PartRig>
       <PartRig id="cooler">
         <Cooler />

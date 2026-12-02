@@ -5,7 +5,8 @@ import type { Offer } from './offers'
 
 export function offerLabel(m: Messages, offer: Offer): string {
   const a = m.service.actions
-  const { verb, on, header, part, hold } = offer.label
+  const { verb, on, header, part, hold, external } = offer.label
+  if (external) return a.inspectExternal[external]
   if (verb === 'psu-switch' && on !== undefined) return on ? a.switchOn : a.switchOff
   if (verb === 'blow' && hold) return a.blowHolding
   if (verb === 'connect' && header && header !== 'internal') return a.connectTo[header]

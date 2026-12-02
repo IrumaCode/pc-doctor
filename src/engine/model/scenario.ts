@@ -1,3 +1,4 @@
+import type { CauseId } from './codes'
 import type {
   ComponentState,
   FanHeader,
@@ -76,7 +77,7 @@ export interface ScenarioSpec {
   /** Piezas que de verdad hay que reemplazar. Cualquier otra cuesta al cliente. */
   faulty: string[]
   /** Causa raíz y pruebas que la sostienen. `null` en el preventivo. */
-  diagnosis: { cause: string; evidence: string[] } | null
+  diagnosis: { cause: CauseId; evidence: string[] } | null
   /** Penalizar los pasos hechos fuera de orden. */
   enforceOrder: boolean
   steps: StepSpec[]

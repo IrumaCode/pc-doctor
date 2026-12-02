@@ -54,8 +54,28 @@
   font-variant-numeric: tabular-nums;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.again {
+  min-height: var(--toque);
+  padding: 0 var(--e-4);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: none;
+  font-family: var(--fuente-rotulo);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.again:hover {
+  background: var(--lamina-honda);
+}
+
 .restart {
-  justify-self: start;
   min-height: var(--toque);
   padding: 0 var(--e-4);
   border: 0;

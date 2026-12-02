@@ -85,3 +85,35 @@ export const FINDINGS = [
 ] as const
 
 export type Finding = (typeof FINDINGS)[number]
+
+/**
+ * Causas que se pueden declarar al diagnosticar: las de los escenarios y
+ * algunas verosímiles que no corresponden a ninguno, para que diagnosticar
+ * sea razonar con pruebas y no descartar entre las respuestas conocidas.
+ */
+export const CAUSES = [
+  'psu-failure',
+  'ram-unseated',
+  'cpu-overheat',
+  'hdd-failing',
+  'gpu-overheat',
+  'cpu-fan-failure',
+  'motherboard-failure',
+  'os-corruption',
+  'monitor-failure',
+] as const
+
+export type CauseId = (typeof CAUSES)[number]
+
+/** Pruebas que el motor registra al diagnosticar, salvo las de inspección por pieza. */
+export const EVIDENCE = [
+  'mains-ok',
+  'monitor-ok',
+  'psu-rails',
+  'beep-code',
+  'fan-warning',
+  'load-temps',
+  'smart',
+] as const
+
+export type EvidenceId = (typeof EVIDENCE)[number]

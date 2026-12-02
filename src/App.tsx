@@ -4,6 +4,8 @@ import { LOCALES, useLocaleStore, useMessages } from './i18n'
 import { useServiceStore } from './state/serviceStore'
 import { useViewStore } from './state/viewStore'
 import { formatTime } from './ui/labels'
+import { NewOrderDialog } from './ui/NewOrderDialog'
+import { orderNumber, useOrdersDialog } from './ui/orders'
 import { PartCard } from './ui/PartCard'
 import { Sidebar } from './ui/Sidebar'
 import { Stage } from './ui/Stage'
@@ -52,18 +54,18 @@ function OrderBar() {
   const m = useMessages()
   const s = m.service
   const symptom = useServiceStore((state) => state.sim.scenario.symptom)
+  const scenarioId = useServiceStore((state) => state.scenarioId)
   const score = useServiceStore((state) => state.sim.session.score)
-  const restart = useServiceStore((state) => state.restart)
-  const select = useViewStore((state) => state.select)
+  const showOrders = useOrdersDialog((state) => state.show)
   const elapsed = useServiceClock()
 
   return (
     <div className={styles.order}>
       <p className={styles.reason}>
         <span className={styles.orderNumber}>
-          {s.order} {s.orderNumber}
+          {s.order} {orderNumber(scenarioId)}
         </span>
-        {s.symptoms[symptom] ?? symptom}
+        <span className={styles.symptom}>{s.symptoms[symptom] ?? symptom}</span>
       </p>
       <dl className={styles.figures}>
         <div>
@@ -75,15 +77,8 @@ function OrderBar() {
           <dd>{score}</dd>
         </div>
       </dl>
-      <button
-        type="button"
-        className={styles.restart}
-        onClick={() => {
-          select(null)
-          restart()
-        }}
-      >
-        {s.restart}
+      <button type="button" className={styles.restart} onClick={showOrders}>
+        {s.orders.open}
       </button>
     </div>
   )
@@ -128,6 +123,7 @@ export function App() {
         </div>
         <PartCard />
       </main>
+      <NewOrderDialog />
     </div>
   )
 }

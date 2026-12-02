@@ -3,6 +3,8 @@ import { PARTS, type PartId } from '../scene/catalog'
 import { readingKey, useServiceStore } from '../state/serviceStore'
 import { canAct, useViewStore } from '../state/viewStore'
 import { ActionList, ScrewList } from './ActionList'
+import { CustomerScreen } from './CustomerScreen'
+import { DiagnosisPanel } from './DiagnosisPanel'
 import { machineOffers, screwOffers, targetOffers } from './offers'
 import styles from './PartCard.module.css'
 import { ReadingView } from './Readings'
@@ -51,6 +53,9 @@ function MachineSheet() {
   const strap = useServiceStore((s) => s.sim.session.esdStrapOn)
   const post = useServiceStore((s) => s.readings.post)
   const temps = useServiceStore((s) => s.readings.temps)
+  const mains = useServiceStore((s) => s.readings['inspection:mains'])
+  const monitor = useServiceStore((s) => s.readings['inspection:monitor'])
+  const corrective = useServiceStore((s) => s.sim.scenario.mode === 'corrective')
   const t = m.service.machine
 
   const status = [
@@ -71,10 +76,14 @@ function MachineSheet() {
             <li key={s}>{s}</li>
           ))}
         </ul>
+        <CustomerScreen />
         <p className={styles.note}>{t.hint}</p>
         <Actions target={null} />
         {post && <ReadingView reading={post} />}
         {temps && <ReadingView reading={temps} />}
+        {mains && <ReadingView reading={mains} />}
+        {monitor && <ReadingView reading={monitor} />}
+        {corrective && <DiagnosisPanel />}
         <section className={styles.controls}>
           <h3>{m.card.controlsTitle}</h3>
           <dl>

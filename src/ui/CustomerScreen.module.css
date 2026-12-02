@@ -1,0 +1,50 @@
+.monitor {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--e-3);
+  margin: 0;
+}
+
+/* Bisel tinta y pantalla: apagada, sin señal, con texto del BIOS o escritorio. */
+.panel {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  padding: 3px;
+  border: 4px solid var(--tinta);
+  border-radius: 4px;
+  background: #0b1117;
+  overflow: hidden;
+}
+
+.panel[data-kind='desktop'],
+.panel[data-kind='artifacts'] {
+  background: var(--azul-tapete);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+}
+
+.message {
+  color: var(--lamina);
+  font-family: 'Courier Prime', ui-monospace, monospace;
+  font-size: 0.55rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.caption {
+  display: grid;
+  gap: 2px;
+  font-weight: 500;
+}
+
+.title {
+  color: var(--tinta-media);
+  font-family: var(--fuente-rotulo);
+  font-size: var(--t-menor);
+  font-weight: 600;
+}

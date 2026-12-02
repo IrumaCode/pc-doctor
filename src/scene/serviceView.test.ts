@@ -5,7 +5,7 @@ type Step = Omit<Action, 'at'>
 import { PARTS } from './catalog'
 import { THERMAL_STOPS, partTemperature, thermalColor } from './effects/thermalMap'
 import { SCREW_SPOTS, matSlot } from './parts/screwSpots'
-import { CABLE_GAP, dustOf, effectiveLift, fanSpeed, restingLift } from './serviceView'
+import { CABLE_GAP, UNSEATED_GAP, dustOf, effectiveLift, fanSpeed, restingLift } from './serviceView'
 
 function run(state: SimulationState, steps: Step[]): SimulationState {
   return steps.reduce((s, step, i) => simulate(s, { ...step, at: i + 1 }).state, state)
@@ -33,6 +33,12 @@ describe('estado del motor en la escena', () => {
     expect(restingLift(sim, 'ram-a')).toBe(PARTS['ram-a'].travel)
     expect(restingLift(sim, 'cable-sata')).toBe(CABLE_GAP)
     expect(restingLift(sim, 'chassis')).toBe(0)
+  })
+
+  it('una memoria mal asentada asoma unos milímetros (E2)', () => {
+    const e2 = createScenario('desktop', 'e2')
+    expect(restingLift(e2, 'ram-b')).toBe(UNSEATED_GAP)
+    expect(restingLift(e2, 'ram-a')).toBe(0)
   })
 
   it('el diagrama explosionado saca todo, sin meter lo que ya está fuera', () => {

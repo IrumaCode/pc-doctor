@@ -1,4 +1,5 @@
 import type { Material } from 'three'
+import { useServiceStore } from '../../../state/serviceStore'
 import type { Vec3 } from '../../catalog'
 import { cableTube } from '../../geometry'
 import { plastic, sleeve, sleeveBlue, steelDark, sticker, warning } from '../../materials'
@@ -80,10 +81,28 @@ export function CableAtx() {
   )
 }
 
+/**
+ * Recorrido del cable EPS cuando quedó mal acomodado: baja por delante del
+ * ventilador del disipador y frena sus aspas (escenario E6).
+ */
+const EPS_IN_FAN: readonly Vec3[] = [
+  [-0.07, 0.05, 0.072],
+  [-0.085, 0.06, 0],
+  [-0.06, 0.2, 0.03],
+  [0.005, 0.31, 0.034],
+  [-0.03, 0.39, 0.034],
+  [-0.088, 0.437, 0.02],
+  [-0.074, 0.436, 0.12],
+  [-0.066, 0.416, 0.15],
+]
+
 export function CableEps() {
+  const blocking = useServiceStore((s) =>
+    Object.values(s.sim.machine.components).some((c) => c.fan?.obstructedBy === 'cable-eps'),
+  )
   return (
     <Cable
-      points={EPS}
+      points={blocking ? EPS_IN_FAN : EPS}
       radius={0.0045}
       material={sleeve}
       plug={{ size: [0.014, 0.015, 0.024], position: [-0.074, 0.414, 0.15] }}

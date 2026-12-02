@@ -1,4 +1,4 @@
-import { MeshStandardMaterial, RepeatWrapping, type Texture } from 'three'
+import { Color, MeshStandardMaterial, RepeatWrapping, type Texture } from 'three'
 import { createMatTexture, createMeshTexture, createTraceTexture } from './textures'
 
 // Materiales compartidos por toda la escena. Estilo "maqueta técnica": PBR
@@ -42,6 +42,25 @@ export const glass = standard({
   opacity: 0.14,
   depthWrite: false,
 })
+
+const pastes = new Map<number, MeshStandardMaterial>()
+const PASTE_DRY = new Color('#B9A27A')
+const PASTE_FRESH = new Color('#AEB5BB')
+
+/** Pasta térmica sobre la tapa del procesador: de terrosa y seca a gris parejo. */
+export function pasteMaterial(quality: number): MeshStandardMaterial {
+  const key = Math.round(quality * 10)
+  let material = pastes.get(key)
+  if (!material) {
+    material = standard({
+      color: PASTE_DRY.clone().lerp(PASTE_FRESH, key / 10),
+      metalness: 0.1,
+      roughness: 0.95 - (key / 10) * 0.45,
+    })
+    pastes.set(key, material)
+  }
+  return material
+}
 
 /** Indicador de encendido: verde de estado correcto, sin brillo de neón. */
 export const powerLedOn = standard({

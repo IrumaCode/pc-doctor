@@ -18,12 +18,17 @@ export {
 export { BEEP_CODES, type BeepCode, type PostWarning } from './model/bios'
 export {
   BLOCK_REASONS,
+  CAUSES,
+  EVIDENCE,
   FINDINGS,
   PENALTY_CODES,
   type BlockReason,
+  type CauseId,
+  type EvidenceId,
   type Finding,
   type PenaltyCode,
 } from './model/codes'
+export { runPost, type PostResult } from './procedures/post'
 export type { EngineEvent, Reading } from './model/events'
 export type * from './model/scenario'
 export * from './model/types'
