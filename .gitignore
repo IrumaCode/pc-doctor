@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.local
+.DS_Store
+
+# Configuración personal del asistente
+CLAUDE.md
+.claude/
+skills-lock.json
+.impeccable/

@@ -1,0 +1,33 @@
+/* Etiquetas de pieza sobre la escena: como las de un diagrama de servicio. */
+
+.anchor {
+  pointer-events: none;
+}
+
+.label {
+  display: block;
+  padding: 0.1rem 0.4rem 0.15rem;
+  border: 1px solid var(--tinta);
+  border-radius: 2px;
+  background: var(--lamina);
+  color: var(--tinta);
+  font-family: var(--fuente-rotulo);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.label[data-level='1'] {
+  background: var(--lamina-clara);
+  font-weight: 600;
+}
+
+.label[data-level='2'] {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--lamina);
+  font-weight: 600;
+  box-shadow: inset 0 -3px 0 var(--cobre);
+}

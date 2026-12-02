@@ -1,0 +1,125 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--linea);
+  background: var(--lamina);
+  scrollbar-width: thin;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--e-2);
+  padding: var(--e-4) var(--e-2) 0 var(--e-5);
+  min-height: calc(var(--toque) + var(--e-4));
+}
+
+.header h2 {
+  padding-top: 0.45rem;
+  font-size: var(--t-2);
+}
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--toque);
+  height: var(--toque);
+  border: 0;
+  border-radius: var(--radio);
+  background: none;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--salida);
+}
+
+.close:hover {
+  background: var(--lamina-honda);
+}
+
+.body {
+  display: grid;
+  gap: var(--e-5);
+  padding: var(--e-3) var(--e-5) var(--e-6);
+}
+
+.body p,
+.body dd {
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+
+.body h3 {
+  margin-bottom: var(--e-1);
+  color: var(--tinta-media);
+  font-size: var(--t-base);
+}
+
+.blockers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-top: var(--e-2);
+}
+
+.blockers button {
+  min-height: var(--toque);
+  padding: 0 var(--e-3);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--lamina-clara);
+  font-family: var(--fuente-rotulo);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--salida),
+    border-color var(--dur) var(--salida);
+}
+
+.blockers button:hover {
+  border-color: var(--tinta);
+  background: var(--lamina-honda);
+}
+
+.controls dl {
+  display: grid;
+  gap: var(--e-3);
+  margin: var(--e-2) 0 0;
+}
+
+.controls dt {
+  font-family: var(--fuente-rotulo);
+  font-weight: 600;
+}
+
+.controls dd {
+  color: var(--tinta-media);
+}
+
+@media (max-width: 48rem) {
+  .panel {
+    max-height: 34dvh;
+    border-left: 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  .header {
+    padding-left: var(--e-4);
+  }
+
+  .header h2 {
+    font-size: var(--t-1);
+  }
+
+  .body {
+    gap: var(--e-4);
+    padding: var(--e-2) var(--e-4) var(--e-5);
+  }
+
+  /* En pantallas táctiles sobran las instrucciones de teclado y ratón. */
+  .controls {
+    display: none;
+  }
+}

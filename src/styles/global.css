@@ -1,0 +1,133 @@
+/* Tokens de la sección 1 del plan: el banco del técnico. */
+
+:root {
+  /* Paleta */
+  --azul-tapete: #24577a;
+  --azul-hondo: #1b4460;
+  --lamina: #e6ebef;
+  --lamina-clara: #f2f5f7;
+  --lamina-honda: #d6dee4;
+  --tinta: #16232e;
+  --tinta-media: #40525f;
+  --verde-fr4: #1e6b4a;
+  --cobre: #c77b3a;
+  --cobre-hondo: #8c4a16;
+  --amarillo-esd: #f2c230;
+  --rosa-orden: #f6d5d8;
+
+  /* Líneas: separadores decorativos y bordes de control (3:1 sobre lámina) */
+  --linea: #b4c0c9;
+  --borde: #6f808d;
+
+  /* Tipografía: escala modular 1.25 sobre 16 px */
+  --fuente-texto: 'Barlow', system-ui, sans-serif;
+  --fuente-rotulo: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+  --t-menor: 0.8rem;
+  --t-base: 1rem;
+  --t-1: 1.25rem;
+  --t-2: 1.5625rem;
+
+  /* Espaciado */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+
+  --radio: 3px;
+  --toque: 2.75rem;
+
+  /* Movimiento: mecánico, sin rebote */
+  --dur: 180ms;
+  --salida: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Capas */
+  --z-controles: 10;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--lamina);
+  color: var(--tinta);
+  font-family: var(--fuente-texto);
+  font-size: var(--t-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--borde) transparent;
+  caret-color: var(--azul-tapete);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-rotulo);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--azul-tapete);
+  color: var(--lamina);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

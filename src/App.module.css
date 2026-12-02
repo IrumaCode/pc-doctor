@@ -1,0 +1,91 @@
+.app {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-4);
+  padding: 0 var(--e-4);
+  min-height: 3rem;
+  background: var(--azul-tapete);
+  color: var(--lamina);
+}
+
+.header :focus-visible {
+  outline-color: var(--lamina);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-size: var(--t-1);
+  letter-spacing: 0.01em;
+}
+
+.language {
+  display: flex;
+  gap: 2px;
+}
+
+.language button {
+  min-width: var(--toque);
+  min-height: var(--toque);
+  padding: 0 var(--e-2);
+  border: 0;
+  background: none;
+  font-family: var(--fuente-rotulo);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* El área táctil es de 44 px; la pastilla visible es más baja. */
+.language button {
+  position: relative;
+  isolation: isolate;
+}
+
+.language button::before {
+  content: '';
+  position: absolute;
+  inset: 0.5rem 0.2rem;
+  z-index: -1;
+  border-radius: var(--radio);
+  transition: background-color var(--dur) var(--salida);
+}
+
+.language button:hover::before {
+  background: var(--azul-hondo);
+}
+
+.language button[aria-pressed='true'] {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.language button[aria-pressed='true']::before {
+  background: var(--lamina);
+}
+
+.work {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr) 21rem;
+  min-height: 0;
+}
+
+@media (max-width: 62rem) {
+  .work {
+    grid-template-columns: 13rem minmax(0, 1fr) 17rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+}
