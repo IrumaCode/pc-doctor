@@ -1,4 +1,5 @@
 import type { PartId } from '../scene/catalog'
+import type { ServiceMessages } from './serviceMessages'
 
 export interface PartMessages {
   /** Nombre corto, como iría en la etiqueta de la pieza. */
@@ -25,6 +26,7 @@ export interface Messages {
     label: string
     assembled: string
     exploded: string
+    thermal: string
   }
   camera: {
     label: string
@@ -50,4 +52,5 @@ export interface Messages {
     selectedPrefix: string
   }
   parts: Record<PartId, PartMessages>
+  service: ServiceMessages
 }

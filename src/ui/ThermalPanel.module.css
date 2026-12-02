@@ -1,0 +1,93 @@
+.panel {
+  position: absolute;
+  top: var(--e-3);
+  left: var(--e-3);
+  z-index: var(--z-controles);
+  display: grid;
+  gap: var(--e-2);
+  width: min(17rem, calc(100% - 2 * var(--e-3)));
+  padding: var(--e-3);
+  border: 1px solid var(--tinta);
+  border-radius: var(--radio);
+  background: var(--lamina-clara);
+}
+
+.panel h2 {
+  font-size: var(--t-1);
+}
+
+.sets {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--borde);
+  border-radius: calc(var(--radio) + 3px);
+}
+
+.sets button {
+  flex: 1;
+  min-height: calc(var(--toque) - 8px);
+  border: 0;
+  border-radius: var(--radio);
+  background: none;
+  font-family: var(--fuente-rotulo);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sets button:hover {
+  background: var(--lamina-honda);
+}
+
+.sets button[aria-pressed='true'] {
+  background: var(--tinta);
+  color: var(--lamina);
+  font-weight: 600;
+}
+
+.values {
+  display: grid;
+  gap: var(--e-1);
+  margin: 0;
+}
+
+.values div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.values dd {
+  font-family: 'Courier Prime', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: grid;
+  gap: 2px;
+}
+
+.bar {
+  height: 0.5rem;
+  border-radius: 2px;
+}
+
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--tinta-media);
+  font-size: var(--t-menor);
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  color: var(--tinta-media);
+  font-size: var(--t-menor);
+  line-height: 1.45;
+}
+
+@media (max-width: 48rem) {
+  .panel {
+    top: auto;
+    bottom: calc(var(--toque) + var(--e-5));
+  }
+}

@@ -25,6 +25,7 @@ const FRAMINGS: Record<ViewMode, Framing> = {
   assembled: { target: [0, 0.235, 0], direction: [1, 0.42, -0.62], distance: 1.3 },
   // De frente al eje de extracción, para que las piezas no se tapen entre sí.
   exploded: { target: [0.6, 0.2, 0], direction: [0.12, 0.5, -1], distance: 2.3 },
+  thermal: { target: [0, 0.235, 0], direction: [1, 0.42, -0.62], distance: 1.3 },
 }
 
 /** Relación de aspecto para la que están pensadas las distancias de arriba. */

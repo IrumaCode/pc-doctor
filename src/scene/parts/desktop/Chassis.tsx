@@ -1,12 +1,17 @@
+import { useServiceStore } from '../../../state/serviceStore'
+import { Lint } from '../../effects/Lint'
+import { rectFrame } from '../../geometry'
 import {
   frontFilterMesh,
   glass,
+  powerLedOff,
+  powerLedOn,
   rubber,
   steel,
   steelDark,
   topFilterMesh,
 } from '../../materials'
-import { rectFrame } from '../../geometry'
+import { useSurface } from '../../materials/surface'
 import { Box, Cyl, Solid } from '../primitives'
 
 // Gabinete ATX de torre media: 210 x 450 x 440 mm.
@@ -14,6 +19,16 @@ const W = 0.21
 const H = 0.45
 const D = 0.44
 const T = 0.002
+
+/** Indicador de encendido del frente: verde mientras el equipo está en marcha. */
+function PowerLed() {
+  const running = useServiceStore((s) => s.sim.machine.power.running)
+  return (
+    <mesh position={[0.07, 0.425, -D / 2 - 0.0015]} material={running ? powerLedOn : powerLedOff}>
+      <boxGeometry args={[0.008, 0.003, 0.002]} />
+    </mesh>
+  )
+}
 
 export function Chassis() {
   return (
@@ -45,8 +60,10 @@ export function Chassis() {
         length={0.003}
         along="z"
         position={[0.06, 0.02, D / 2 - T - 0.0015]}
-        material={steelDark}
+        material={steel}
       />
+
+      <PowerLed />
 
       {/* Patas de goma */}
       {[-1, 1].flatMap((sx) =>
@@ -73,22 +90,12 @@ export function SidePanel() {
       <mesh position={[x, H / 2, 0]} material={glass} raycast={() => null} renderOrder={2}>
         <boxGeometry args={[0.003, H - 0.03, D - 0.03]} />
       </mesh>
-      {/* Tornillos de mariposa */}
-      {[0.1, 0.35].map((y) => (
-        <Cyl
-          key={y}
-          radius={0.007}
-          length={0.008}
-          along="x"
-          position={[x + 0.005, y, D / 2 - 0.008]}
-          material={steel}
-        />
-      ))}
     </group>
   )
 }
 
 export function FrontFilter() {
+  const mesh = useSurface(frontFilterMesh())
   const z = -D / 2 - 0.0035
   return (
     <group>
@@ -98,14 +105,16 @@ export function FrontFilter() {
         position={[0, 0.24, z]}
         material={steelDark}
       />
-      <mesh position={[0, 0.24, z]} rotation={[0, Math.PI, 0]} material={frontFilterMesh()}>
+      <mesh position={[0, 0.24, z]} rotation={[0, Math.PI, 0]} material={mesh}>
         <planeGeometry args={[0.136, 0.356]} />
       </mesh>
+      <Lint size={[0.13, 0.35, 0.002]} position={[0, 0.24, z - 0.0015]} max={90} seed={11} />
     </group>
   )
 }
 
 export function TopFilter() {
+  const mesh = useSurface(topFilterMesh())
   const y = H + 0.0025
   return (
     <group>
@@ -115,9 +124,10 @@ export function TopFilter() {
         position={[0, y, 0]}
         material={steelDark}
       />
-      <mesh position={[0, y, 0]} rotation={[-Math.PI / 2, 0, 0]} material={topFilterMesh()}>
+      <mesh position={[0, y, 0]} rotation={[-Math.PI / 2, 0, 0]} material={mesh}>
         <planeGeometry args={[0.126, 0.296]} />
       </mesh>
+      <Lint size={[0.12, 0.002, 0.29]} position={[0, y + 0.0015, 0]} max={80} seed={23} />
     </group>
   )
 }

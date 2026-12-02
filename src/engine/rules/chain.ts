@@ -1,8 +1,9 @@
+import type { BlockReason } from '../model/codes'
 import type { PenaltyDraft, Rule, RuleContext } from './types'
 
 export type ChainVerdict =
   | { type: 'proceed'; penalties: PenaltyDraft[] }
-  | { type: 'block'; rule: string; reason: string; details: string[] }
+  | { type: 'block'; rule: string; reason: BlockReason; details: string[] }
   | { type: 'fail'; rule: string; penalty: PenaltyDraft }
 
 /**

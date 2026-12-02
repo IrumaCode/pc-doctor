@@ -26,3 +26,8 @@ export function useMessages(): Messages {
 }
 
 export type { Messages, PartMessages } from './messages'
+export type { ServiceMessages } from './serviceMessages'
+
+export function useLocale(): Locale {
+  return useLocaleStore((s) => s.locale)
+}

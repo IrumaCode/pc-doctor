@@ -83,6 +83,25 @@
   background: var(--lamina-honda);
 }
 
+.note {
+  color: var(--tinta-media);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-1);
+}
+
+.status li {
+  padding: 0.1rem var(--e-2);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  font-family: var(--fuente-rotulo);
+  font-size: var(--t-menor);
+  font-weight: 500;
+}
+
 .controls dl {
   display: grid;
   gap: var(--e-3);

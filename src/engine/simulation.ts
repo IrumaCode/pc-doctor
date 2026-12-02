@@ -1,3 +1,4 @@
+import type { BlockReason } from './model/codes'
 import type { EngineEvent } from './model/events'
 import { resolveTarget } from './model/queries'
 import type { SimulationState } from './model/scenario'
@@ -46,7 +47,7 @@ function stamp(draft: SimulationState, action: Action, entry: Omit<LogEntry, 'at
 function reject(
   state: SimulationState,
   action: Action,
-  reason: string,
+  reason: BlockReason,
   details: string[] = [],
 ): SimulationResult {
   const draft = structuredClone(state)

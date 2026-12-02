@@ -1,0 +1,60 @@
+.actions {
+  display: grid;
+  gap: var(--e-1);
+}
+
+.action,
+.screw {
+  width: 100%;
+  min-height: var(--toque);
+  padding: 0 var(--e-3);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--lamina-clara);
+  font-family: var(--fuente-rotulo);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--salida),
+    border-color var(--dur) var(--salida);
+}
+
+.action:hover,
+.screw:hover {
+  border-color: var(--tinta);
+  background: var(--lamina-honda);
+}
+
+.action:active,
+.screw:active {
+  background: var(--linea);
+}
+
+.empty {
+  color: var(--tinta-media);
+}
+
+.screws {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-1);
+}
+
+.screw {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+}
+
+.verb {
+  color: var(--tinta-media);
+  font-size: var(--t-menor);
+}
+
+/* Suelto: se marca con borde discontinuo, como un hueco vacío. */
+.screw[data-removed] {
+  border-style: dashed;
+  background: transparent;
+}

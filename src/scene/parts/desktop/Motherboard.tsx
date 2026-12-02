@@ -10,6 +10,7 @@ import {
   steel,
   sticker,
 } from '../../materials'
+import { useSurface } from '../../materials/surface'
 import { Box, Cyl } from '../primitives'
 
 // Placa ATX: 305 x 244 mm. La cara de componentes mira hacia +x.
@@ -30,13 +31,14 @@ const CAPACITORS: readonly (readonly [number, number])[] = [
 ]
 
 export function Motherboard() {
+  const face = useSurface(boardFace())
   return (
     <group>
       <Box size={[0.002, 0.305, 0.244]} position={[BOARD_X, CENTER_Y, CENTER_Z]} material={fr4} />
       <mesh
         position={[FACE_X + 0.0002, CENTER_Y, CENTER_Z]}
         rotation={[0, Math.PI / 2, 0]}
-        material={boardFace()}
+        material={face}
       >
         <planeGeometry args={[0.24, 0.301]} />
       </mesh>

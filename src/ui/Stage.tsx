@@ -2,8 +2,10 @@ import { type KeyboardEvent, lazy, Suspense } from 'react'
 import { useMessages } from '../i18n'
 import { cameraActions } from '../scene/rigs/cameraBridge'
 import { useViewStore, type ViewMode } from '../state/viewStore'
+import { Notices } from './Notices'
 import { SceneBoundary } from './SceneBoundary'
 import styles from './Stage.module.css'
+import { ThermalPanel } from './ThermalPanel'
 
 // three y la escena pesan: se descargan aparte, después de pintar la interfaz.
 const Workbench = lazy(() => import('../scene/Workbench'))
@@ -30,7 +32,7 @@ function onSceneKey(event: KeyboardEvent<HTMLDivElement>) {
   action()
 }
 
-const MODES: readonly ViewMode[] = ['assembled', 'exploded']
+const MODES: readonly ViewMode[] = ['assembled', 'exploded', 'thermal']
 
 function ViewToggle() {
   const m = useMessages()
@@ -131,6 +133,8 @@ export function Stage() {
       <p id="escena-ayuda" className="visually-hidden">
         {m.scene.keyboardHelp}
       </p>
+      <ThermalPanel />
+      <Notices />
       <div className={styles.controls}>
         <ViewToggle />
         <CameraButtons />

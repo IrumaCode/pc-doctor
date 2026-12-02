@@ -16,6 +16,14 @@ export {
   type ThermalStatus,
 } from './thermal'
 export { BEEP_CODES, type BeepCode, type PostWarning } from './model/bios'
-export type { EngineEvent, Finding, Reading } from './model/events'
+export {
+  BLOCK_REASONS,
+  FINDINGS,
+  PENALTY_CODES,
+  type BlockReason,
+  type Finding,
+  type PenaltyCode,
+} from './model/codes'
+export type { EngineEvent, Reading } from './model/events'
 export type * from './model/scenario'
 export * from './model/types'

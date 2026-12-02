@@ -2,7 +2,9 @@ import { useLayoutEffect, useRef } from 'react'
 import { type InstancedMesh, Object3D } from 'three'
 import type { Vec3 } from '../../catalog'
 import { roundedBox } from '../../geometry'
+import { Lint } from '../../effects/Lint'
 import { aluminum, aluminumDark, copper } from '../../materials'
+import { useSurface } from '../../materials/surface'
 import { Box, Cyl, Fan } from '../primitives'
 
 const CPU_Y = 0.34
@@ -15,6 +17,7 @@ const FIN_TO = 0.052
 /** Aletas del disipador: una sola malla instanciada. */
 function Fins() {
   const ref = useRef<InstancedMesh>(null)
+  const material = useSurface(aluminum)
 
   useLayoutEffect(() => {
     const mesh = ref.current
@@ -30,10 +33,14 @@ function Fins() {
   }, [])
 
   return (
-    <instancedMesh
-      ref={ref}
-      args={[roundedBox(0.0007, 0.12, 0.05, 0.0003), aluminum, FIN_COUNT]}
-    />
+    <>
+      <instancedMesh
+        ref={ref}
+        args={[roundedBox(0.0007, 0.12, 0.05, 0.0003), undefined, FIN_COUNT]}
+        material={material}
+      />
+      <Lint size={[0.105, 0.12, 0.004]} position={[0, CPU_Y, CPU_Z - 0.026]} max={80} seed={7} />
+    </>
   )
 }
 

@@ -48,11 +48,8 @@ export function PartList() {
   }
 
   return (
-    <nav className={styles.panel} aria-labelledby="piezas-titulo">
-      <header className={styles.header}>
-        <h2 id="piezas-titulo">{m.list.title}</h2>
-        <p>{m.list.hint}</p>
-      </header>
+    <nav className={styles.panel} aria-label={m.list.title}>
+      <p className={styles.hint}>{m.list.hint}</p>
       <ol className={styles.list} onKeyDown={onKeyDown}>
         {PART_IDS.map((id, index) => (
           <li key={id}>

@@ -1,9 +1,10 @@
 import type { Target } from '../model/queries'
 import type { SimulationState } from '../model/scenario'
+import type { BlockReason, PenaltyCode } from '../model/codes'
 import type { Action, Severity } from '../model/types'
 
 export interface PenaltyDraft {
-  code: string
+  code: PenaltyCode
   severity: Severity
   target: string
   /** Bandera que se marca al aplicarla, para no repetirla. */
@@ -15,7 +16,7 @@ export interface PenaltyDraft {
 export type RuleOutcome =
   | { type: 'pass' }
   | { type: 'penalize'; penalties: PenaltyDraft[] }
-  | { type: 'block'; reason: string; details?: string[] }
+  | { type: 'block'; reason: BlockReason; details?: string[] }
   | { type: 'fail'; penalty: PenaltyDraft }
 
 export interface RuleContext {
@@ -32,7 +33,7 @@ export interface Rule {
 
 export const PASS: RuleOutcome = { type: 'pass' }
 
-export const block = (reason: string, details?: string[]): RuleOutcome => ({
+export const block = (reason: BlockReason, details?: string[]): RuleOutcome => ({
   type: 'block',
   reason,
   details,

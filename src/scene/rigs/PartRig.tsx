@@ -1,13 +1,15 @@
 import { Html, Line } from '@react-three/drei'
 import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
-import { type ReactNode, useEffect, useRef } from 'react'
-import { type Group, type Material, Mesh, MeshStandardMaterial } from 'three'
+import { type ReactNode, useEffect, useMemo, useRef } from 'react'
+import type { Group } from 'three'
 import { useMessages } from '../../i18n'
+import { useServiceStore } from '../../state/serviceStore'
 import { useReducedMotion } from '../../state/useReducedMotion'
-import { highlightLevel, isBlocking, liftDistance, useViewStore } from '../../state/viewStore'
+import { highlightLevel, isBlocking, useViewStore } from '../../state/viewStore'
 import { PARTS, PART_IDS, type PartId, removalOrder } from '../catalog'
-import { ghost } from '../materials'
-import { HighlightContext } from './highlight'
+import { partTemperature } from '../effects/thermalMap'
+import { dustOf, effectiveLift } from '../serviceView'
+import { HighlightContext, PartIdContext, SurfaceContext, type Surface } from './highlight'
 import styles from './labels.module.css'
 
 /** Duración del recorrido de una pieza y desfase entre piezas, en segundos. */
@@ -25,6 +27,8 @@ interface PartRigProps {
 /**
  * Envuelve el modelo de una pieza: la desplaza por su eje real de extracción,
  * dibuja su línea guía y su nombre, y traduce el puntero a señalar y seleccionar.
+ * La posición sale del estado del motor (pieza retirada, panel abierto) o del
+ * diagrama explosionado; el polvo y la termografía, también del motor.
  */
 export function PartRig({ id, children }: PartRigProps) {
   const spec = PARTS[id]
@@ -33,10 +37,19 @@ export function PartRig({ id, children }: PartRigProps) {
   const tween = useRef({ from: 0, to: 0, value: 0, t: 1, wait: 0 })
   const lastMode = useRef(useViewStore.getState().mode)
 
-  const target = useViewStore((s) => liftDistance(s, id))
+  const mode = useViewStore((s) => s.mode)
+  const thermalSet = useViewStore((s) => s.thermalSet)
+  const target = useServiceStore((s) => effectiveLift(mode, s.sim, id))
+  // Diez niveles de polvo bastan para el material y evitan renders de más.
+  const dust = useServiceStore((s) => Math.round(dustOf(s.sim, id) * 10) / 10)
+  const temp = useServiceStore((s) => {
+    if (mode !== 'thermal') return null
+    const { tempsBefore, tempsAfter } = s.sim.session
+    const t = partTemperature(thermalSet === 'before' ? tempsBefore : tempsAfter, id)
+    return t === null ? null : Math.round(t)
+  })
   const level = useViewStore((s) => highlightLevel(s, id))
   const blocking = useViewStore((s) => isBlocking(s, id))
-  const mode = useViewStore((s) => s.mode)
   const hover = useViewStore((s) => s.hover)
   const select = useViewStore((s) => s.select)
   const reduced = useReducedMotion()
@@ -59,22 +72,8 @@ export function PartRig({ id, children }: PartRigProps) {
   }, [target, mode, id, invalidate])
 
   // Lo que tapa a la pieza seleccionada se vuelve silueta para dejarla ver.
-  useEffect(() => {
-    const group = body.current
-    if (!group || !blocking) return
-    const originals = new Map<Mesh, Material | Material[]>()
-    group.traverse((object) => {
-      if (object instanceof Mesh && object.material instanceof MeshStandardMaterial) {
-        originals.set(object, object.material)
-        object.material = ghost
-      }
-    })
-    invalidate()
-    return () => {
-      for (const [mesh, material] of originals) mesh.material = material
-      invalidate()
-    }
-  }, [blocking, invalidate])
+  const surface = useMemo<Surface>(() => ({ dust, temp, ghost: blocking }), [dust, temp, blocking])
+  useEffect(() => invalidate(), [surface, invalidate])
 
   useFrame((_, delta) => {
     const tw = tween.current
@@ -118,6 +117,7 @@ export function PartRig({ id, children }: PartRigProps) {
   }
 
   const labelled = level > 0 || (mode === 'exploded' && id !== 'chassis')
+  const label = temp !== null && level > 0 ? `${name} · ${temp} °C` : name
 
   return (
     <>
@@ -137,7 +137,11 @@ export function PartRig({ id, children }: PartRigProps) {
         </group>
       )}
       <group ref={body} onPointerOver={onOver} onPointerOut={onOut} onClick={onClick}>
-        <HighlightContext.Provider value={level}>{children}</HighlightContext.Provider>
+        <PartIdContext.Provider value={id}>
+          <SurfaceContext.Provider value={surface}>
+            <HighlightContext.Provider value={level}>{children}</HighlightContext.Provider>
+          </SurfaceContext.Provider>
+        </PartIdContext.Provider>
         {labelled && (
           <Html
             position={[
@@ -150,7 +154,7 @@ export function PartRig({ id, children }: PartRigProps) {
             className={styles.anchor}
           >
             <span className={styles.label} data-level={level} aria-hidden="true">
-              {name}
+              {label}
             </span>
           </Html>
         )}

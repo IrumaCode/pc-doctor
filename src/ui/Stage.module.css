@@ -125,20 +125,21 @@
 }
 
 @media (max-width: 48rem) {
+  /* En el teléfono la cámara sube a su propia fila, a la derecha. */
   .controls {
     inset: auto var(--e-2) var(--e-2);
-    grid-template-columns: auto 1fr;
+    display: flex;
+    flex-wrap: wrap-reverse;
+    justify-content: flex-end;
+    gap: var(--e-2);
   }
 
   .toggle {
-    grid-column: 1;
-  }
-
-  .camera {
-    grid-column: 2;
+    flex: 1;
   }
 
   .toggle button {
-    padding: 0 var(--e-3);
+    flex: 1;
+    padding: 0 var(--e-2);
   }
 }

@@ -5,6 +5,9 @@ import { NeutralToneMapping } from 'three'
 import { prefersReducedMotion } from '../state/useReducedMotion'
 import { useViewStore } from '../state/viewStore'
 import { Desktop } from './Desktop'
+import { Puffs } from './effects/Puffs'
+import { Strap } from './effects/Strap'
+import { Screws } from './parts/Screws'
 import { matSurface } from './materials'
 import { MAT_SIZE } from './materials/textures'
 import { CameraRig } from './rigs/CameraRig'
@@ -114,6 +117,9 @@ export default function Workbench({ onReady }: WorkbenchProps) {
       <Bench />
       <group position={[0, CASE_Y, 0]}>
         <Desktop />
+        <Screws />
+        <Strap />
+        <Puffs />
       </group>
       <CameraRig />
       <Intro />

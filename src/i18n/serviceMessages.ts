@@ -1,0 +1,116 @@
+import type {
+  BlockReason,
+  Finding,
+  PenaltyCode,
+  Severity,
+  ThermalStatus,
+  ToolId,
+  Verb,
+} from '../engine'
+
+/** Textos del servicio: herramientas, acciones, pasos, avisos y lecturas. */
+export interface ServiceMessages {
+  order: string
+  orderNumber: string
+  score: string
+  time: string
+  restart: string
+  /** Lo que cuenta el cliente, por clave de escenario del motor. */
+  symptoms: Record<string, string>
+  tabs: { label: string; steps: string; parts: string }
+  steps: {
+    title: string
+    done: string
+    current: string
+    /** Por id de paso de cualquier escenario. */
+    list: Record<string, { title: string; hint: string }>
+  }
+  tools: {
+    label: string
+    hands: string
+    names: Record<ToolId, string>
+    holdBlades: string
+  }
+  machine: {
+    name: string
+    hint: string
+    running: string
+    off: string
+    mains: string
+    unplugged: string
+    switchOn: string
+    switchOff: string
+    strapOn: string
+  }
+  actions: {
+    title: string
+    none: string
+    readOnly: string
+    verbs: Record<Verb, string>
+    switchOn: string
+    switchOff: string
+    blowHolding: string
+    connectTo: Record<'cpu-fan' | 'sys-fan', string>
+    replaceFan: string
+  }
+  screws: {
+    title: string
+    screw: (n: number) => string
+    removed: string
+    hint: string
+  }
+  severity: Record<Severity, string>
+  penalties: Record<PenaltyCode, string>
+  blocked: Record<BlockReason, string>
+  blockedDetail: (names: string) => string
+  findings: Record<Finding, string>
+  readings: {
+    title: string
+    temps: string
+    sensors: Record<string, string>
+    status: Record<ThermalStatus, string>
+    artifacts: string
+    shutdown: string
+    post: string
+    noPower: string
+    beep: Record<'1-short' | '5-short' | '3-long' | '1-long-2-short', string>
+    fanError: string
+    biosNote: string
+    rails: string
+    inTolerance: string
+    outOfTolerance: string
+    smart: string
+    reallocated: string
+    pending: string
+    healthy: string
+    failing: string
+    inspection: string
+  }
+  notices: {
+    label: string
+    stepDone: (title: string) => string
+    complete: string
+    failed: string
+    damaged: (name: string) => string
+    dismiss: string
+  }
+  thermal: {
+    title: string
+    before: string
+    after: string
+    empty: string
+    note: string
+  }
+  summary: {
+    title: string
+    failedTitle: string
+    score: string
+    time: string
+    temps: string
+    before: string
+    after: string
+    observations: string
+    none: string
+    work: string
+  }
+}

@@ -1,0 +1,74 @@
+.notices {
+  position: absolute;
+  inset: var(--e-3) var(--e-3) auto;
+  z-index: var(--z-controles);
+  display: grid;
+  justify-items: end;
+  gap: var(--e-2);
+  pointer-events: none;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-2);
+  width: min(28rem, 100%);
+  padding: var(--e-2) var(--e-1) var(--e-2) var(--e-3);
+  border: 1px solid var(--tinta);
+  border-radius: var(--radio);
+  background: var(--lamina-clara);
+  box-shadow: 0 6px 16px -8px rgb(22 35 46 / 0.45);
+  pointer-events: auto;
+  animation: enter 220ms var(--salida);
+}
+
+/* Amarillo ESD: solo advertencias y riesgos. */
+.notice[data-tone='penalty'] {
+  background: var(--amarillo-esd);
+}
+
+.notice[data-tone='progress'] {
+  border-color: var(--verde-fr4);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.detail {
+  font-size: var(--t-menor);
+}
+
+.notice:not([data-tone='penalty']) .detail {
+  color: var(--tinta-media);
+}
+
+.dismiss {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: var(--radio);
+  background: none;
+  cursor: pointer;
+}
+
+.dismiss:hover {
+  background: rgb(22 35 46 / 0.08);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

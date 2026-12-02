@@ -1,5 +1,6 @@
 .app {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   height: 100dvh;
 }
@@ -25,6 +26,75 @@
   gap: var(--e-2);
   font-size: var(--t-1);
   letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* Orden en curso: lo que en el taller va escrito en la etiqueta del equipo. */
+.order {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--e-5);
+  min-width: 0;
+}
+
+.reason {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.orderNumber {
+  margin-right: var(--e-3);
+  padding: 0.05rem var(--e-2);
+  border: 1px solid currentColor;
+  border-radius: var(--radio);
+  font-family: 'Courier Prime', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.figures {
+  display: flex;
+  gap: var(--e-5);
+  margin: 0;
+}
+
+.figures div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--e-2);
+}
+
+.figures dt {
+  font-size: var(--t-menor);
+  opacity: 0.85;
+}
+
+.figures dd {
+  min-width: 3ch;
+  font-family: 'Courier Prime', ui-monospace, monospace;
+  font-size: var(--t-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.restart {
+  flex: none;
+  min-height: calc(var(--toque) - 8px);
+  padding: 0 var(--e-3);
+  border: 1px solid var(--lamina);
+  border-radius: var(--radio);
+  background: none;
+  font-family: var(--fuente-rotulo);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--salida);
+}
+
+.restart:hover {
+  background: var(--azul-hondo);
 }
 
 .language {
@@ -73,19 +143,63 @@
 
 .work {
   display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr) 21rem;
+  grid-template-columns: 16rem minmax(0, 1fr) 22rem;
   min-height: 0;
+}
+
+/* Centro: la escena y, debajo, la bandeja de herramientas. */
+.bench {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (max-width: 75rem) {
+  .figures dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 @media (max-width: 62rem) {
   .work {
-    grid-template-columns: 13rem minmax(0, 1fr) 17rem;
+    grid-template-columns: 13rem minmax(0, 1fr) 18rem;
+  }
+
+  .reason {
+    display: none;
   }
 }
 
 @media (max-width: 48rem) {
+  .header {
+    flex-wrap: wrap;
+    padding-block: var(--e-1);
+  }
+
+  .order {
+    order: 3;
+    flex-basis: 100%;
+    gap: var(--e-3);
+  }
+
+  .reason {
+    display: block;
+    font-size: var(--t-menor);
+  }
+
   .work {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(22rem, 1fr) auto;
+    overflow-y: auto;
+  }
+
+  .restart {
+    padding: 0 var(--e-2);
+    font-size: var(--t-menor);
   }
 }

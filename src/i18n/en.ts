@@ -1,3 +1,4 @@
+import { enService } from './en.service'
 import type { Messages } from './messages'
 
 export const en: Messages = {
@@ -18,6 +19,7 @@ export const en: Messages = {
     label: 'View',
     assembled: 'Normal',
     exploded: 'Exploded',
+    thermal: 'Thermal',
   },
   camera: {
     label: 'Camera',
@@ -147,4 +149,5 @@ export const en: Messages = {
       removal: 'It stays. Everything else mounts on it.',
     },
   },
+  service: enService,
 }

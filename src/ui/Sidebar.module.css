@@ -1,0 +1,56 @@
+.sidebar {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  border-right: 1px solid var(--linea);
+  background: var(--lamina);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--e-4);
+  padding: var(--e-2) var(--e-4) 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.tab {
+  min-height: var(--toque);
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--tinta-media);
+  font-family: var(--fuente-rotulo);
+  font-size: var(--t-1);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--dur) var(--salida),
+    border-color var(--dur) var(--salida);
+}
+
+.tab:hover {
+  color: var(--tinta);
+}
+
+.tab[aria-selected='true'] {
+  border-bottom-color: var(--cobre);
+  color: var(--tinta);
+}
+
+.panel {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 48rem) {
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .panel {
+    max-height: 9rem;
+  }
+}

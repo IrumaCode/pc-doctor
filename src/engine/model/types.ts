@@ -1,5 +1,7 @@
 // Tipos del motor. Todo es dato serializable: sin clases, sin funciones.
 
+import type { BlockReason, PenaltyCode } from './codes'
+
 export type MachineType = 'desktop' | 'laptop'
 export type ServiceMode = 'preventive' | 'corrective'
 
@@ -174,7 +176,7 @@ export interface MachineState {
 export type Severity = 'minor' | 'major' | 'cost' | 'fatal'
 
 export interface Penalty {
-  code: string
+  code: PenaltyCode
   severity: Severity
   points: number
   target: string
@@ -190,7 +192,7 @@ export interface LogEntry {
   target: string
   tool: ToolId | null
   outcome: 'done' | 'blocked'
-  reason?: string
+  reason?: BlockReason
 }
 
 export type ServiceStatus = 'active' | 'complete' | 'failed'

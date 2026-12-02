@@ -1,13 +1,16 @@
 import { create } from 'zustand'
 import { PARTS, type PartId } from '../scene/catalog'
+import type { ThermalSet } from '../scene/effects/thermalMap'
 
-export type ViewMode = 'assembled' | 'exploded'
-
-/** Cuánto se aparta, como máximo, una pieza que tapa a la seleccionada. */
-export const BLOCKER_LIFT = 0.18
+/**
+ * Cómo se mira el equipo. `exploded` es solo un diagrama para leer: no cambia
+ * el estado físico. `thermal` pinta la última medición con el gradiente.
+ */
+export type ViewMode = 'assembled' | 'exploded' | 'thermal'
 
 export interface ViewState {
   mode: ViewMode
+  thermalSet: ThermalSet
   hoveredId: PartId | null
   selectedId: PartId | null
   /** La secuencia de entrada sigue corriendo y nadie la ha interrumpido. */
@@ -16,6 +19,7 @@ export interface ViewState {
   select: (id: PartId | null) => void
   setMode: (mode: ViewMode) => void
   toggleMode: () => void
+  setThermalSet: (set: ThermalSet) => void
   beginIntro: () => void
   /** Paso automático de la entrada: se ignora si la persona ya tomó el control. */
   introStep: (mode: ViewMode) => void
@@ -24,6 +28,7 @@ export interface ViewState {
 
 export const useViewStore = create<ViewState>((set, get) => ({
   mode: 'assembled',
+  thermalSet: 'after',
   hoveredId: null,
   selectedId: null,
   introActive: false,
@@ -31,7 +36,8 @@ export const useViewStore = create<ViewState>((set, get) => ({
   select: (id) => set({ selectedId: id, introActive: false }),
   setMode: (mode) => set({ mode, introActive: false }),
   toggleMode: () =>
-    set({ mode: get().mode === 'assembled' ? 'exploded' : 'assembled', introActive: false }),
+    set({ mode: get().mode === 'exploded' ? 'assembled' : 'exploded', introActive: false }),
+  setThermalSet: (thermalSet) => set({ thermalSet }),
   beginIntro: () => set({ introActive: true }),
   introStep: (mode) => {
     if (get().introActive) set({ mode })
@@ -39,30 +45,22 @@ export const useViewStore = create<ViewState>((set, get) => ({
   endIntro: () => set({ introActive: false }),
 }))
 
-/** La pieza tapa a la seleccionada: se aparta y se vuelve translúcida. */
+/** En el diagrama explosionado solo se mira; las acciones se hacen en las otras vistas. */
+export const canAct = (mode: ViewMode): boolean => mode !== 'exploded'
+
+/**
+ * La pieza tapa a la seleccionada. No se mueve, porque el motor manda sobre la
+ * posición física: solo se vuelve translúcida para dejar ver.
+ */
 export function isBlocking(
   state: Pick<ViewState, 'mode' | 'selectedId'>,
   id: PartId,
 ): boolean {
   return (
-    state.mode === 'assembled' &&
+    state.mode !== 'exploded' &&
     state.selectedId !== null &&
     PARTS[state.selectedId].blockedBy.includes(id)
   )
-}
-
-/**
- * Distancia que una pieza debe estar desplazada por su eje en el estado dado:
- * su recorrido completo en vista explosionada, un apartado corto si tapa a la
- * pieza seleccionada, y cero en cualquier otro caso.
- */
-export function liftDistance(
-  state: Pick<ViewState, 'mode' | 'selectedId'>,
-  id: PartId,
-): number {
-  const { travel } = PARTS[id]
-  if (state.mode === 'exploded') return travel
-  return isBlocking(state, id) ? Math.min(travel, BLOCKER_LIFT) : 0
 }
 
 export type HighlightLevel = 0 | 1 | 2

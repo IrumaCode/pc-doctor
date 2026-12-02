@@ -1,3 +1,4 @@
+import type { BlockReason } from '../model/codes'
 import type { EngineEvent } from '../model/events'
 import type { SimulationState } from '../model/scenario'
 import type { Action, ComponentState, Verb } from '../model/types'
@@ -6,7 +7,7 @@ import type { PenaltyDraft } from '../rules/types'
 export interface StrategyResult {
   events: EngineEvent[]
   penalties: PenaltyDraft[]
-  blocked?: { reason: string; details: string[] }
+  blocked?: { reason: BlockReason; details: string[] }
 }
 
 /**
@@ -22,7 +23,7 @@ export const ok = (events: EngineEvent[] = [], penalties: PenaltyDraft[] = []): 
   penalties,
 })
 
-export const refuse = (reason: string, details: string[] = []): StrategyResult => ({
+export const refuse = (reason: BlockReason, details: string[] = []): StrategyResult => ({
   events: [],
   penalties: [],
   blocked: { reason, details },

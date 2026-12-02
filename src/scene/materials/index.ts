@@ -43,6 +43,15 @@ export const glass = standard({
   depthWrite: false,
 })
 
+/** Indicador de encendido: verde de estado correcto, sin brillo de neón. */
+export const powerLedOn = standard({
+  color: '#3FA877',
+  emissive: '#3FA877',
+  emissiveIntensity: 0.9,
+  roughness: 0.4,
+})
+export const powerLedOff = standard({ color: '#1B2A22', roughness: 0.5 })
+
 /** Pieza apartada porque tapa a la seleccionada: queda como silueta. */
 export const ghost = standard({
   color: '#E6EBEF',

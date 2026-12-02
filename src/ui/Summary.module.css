@@ -1,0 +1,73 @@
+.summary {
+  display: grid;
+  gap: var(--e-5);
+  padding: var(--e-4) var(--e-5) var(--e-6);
+}
+
+.summary h2 {
+  font-size: var(--t-2);
+}
+
+.summary h3 {
+  margin-bottom: var(--e-1);
+  color: var(--tinta-media);
+  font-size: var(--t-base);
+}
+
+.figures {
+  display: flex;
+  gap: var(--e-6);
+  margin: 0;
+}
+
+.figures dt {
+  color: var(--tinta-media);
+  font-size: var(--t-menor);
+}
+
+.figures dd {
+  font-family: 'Courier Prime', ui-monospace, monospace;
+  font-size: var(--t-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.temps {
+  display: grid;
+  gap: var(--e-1);
+  margin: 0;
+}
+
+.temps dd {
+  font-family: 'Courier Prime', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.list {
+  display: grid;
+  gap: var(--e-1);
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.points {
+  color: var(--tinta-media);
+  font-variant-numeric: tabular-nums;
+}
+
+.restart {
+  justify-self: start;
+  min-height: var(--toque);
+  padding: 0 var(--e-4);
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--azul-tapete);
+  color: var(--lamina);
+  font-family: var(--fuente-rotulo);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--salida);
+}
+
+.restart:hover {
+  background: var(--azul-hondo);
+}

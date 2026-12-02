@@ -1,0 +1,72 @@
+/* Lecturas: los valores van en Courier Prime, como los da un instrumento. */
+
+.reading {
+  display: grid;
+  gap: var(--e-2);
+  padding: var(--e-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--lamina-clara);
+}
+
+.reading h3 {
+  color: var(--tinta-media);
+  font-size: var(--t-base);
+}
+
+.values {
+  display: grid;
+  gap: var(--e-1);
+  margin: 0;
+}
+
+.values div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-3);
+}
+
+.values dd {
+  display: flex;
+  align-items: baseline;
+  gap: var(--e-2);
+}
+
+.instrument {
+  font-family: 'Courier Prime', ui-monospace, monospace;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  color: var(--tinta-media);
+  font-size: var(--t-menor);
+}
+
+/* El estado anormal se nombra en texto, no solo con color. */
+.values [data-status='throttling'] .status,
+.values [data-status='shutdown'] .status {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.alert {
+  padding: var(--e-1) var(--e-2);
+  border-radius: var(--radio);
+  background: var(--amarillo-esd);
+  color: var(--tinta);
+  font-weight: 500;
+}
+
+.note {
+  color: var(--tinta-media);
+  font-size: var(--t-menor);
+}
+
+.findings {
+  display: grid;
+  gap: var(--e-1);
+  padding-left: 1.1rem;
+  list-style: disc;
+}

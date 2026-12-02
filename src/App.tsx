@@ -1,10 +1,13 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import styles from './App.module.css'
 import { LOCALES, useLocaleStore, useMessages } from './i18n'
+import { useServiceStore } from './state/serviceStore'
 import { useViewStore } from './state/viewStore'
+import { formatTime } from './ui/labels'
 import { PartCard } from './ui/PartCard'
-import { PartList } from './ui/PartList'
+import { Sidebar } from './ui/Sidebar'
 import { Stage } from './ui/Stage'
+import { ToolTray } from './ui/ToolTray'
 
 function LanguageSwitch() {
   const m = useMessages()
@@ -24,6 +27,64 @@ function LanguageSwitch() {
           {code.toUpperCase()}
         </button>
       ))}
+    </div>
+  )
+}
+
+/** Reloj del servicio: corre en pantalla mientras el servicio está activo. */
+function useServiceClock(): number {
+  const startedAt = useServiceStore((s) => s.startedAt)
+  const status = useServiceStore((s) => s.sim.session.status)
+  const finalMs = useServiceStore((s) => s.sim.session.elapsedMs)
+  const [now, setNow] = useState(() => performance.now())
+
+  useEffect(() => {
+    if (status !== 'active') return
+    const timer = window.setInterval(() => setNow(performance.now()), 1000)
+    return () => window.clearInterval(timer)
+  }, [status])
+
+  return status === 'active' ? now - startedAt : finalMs
+}
+
+/** Orden de servicio en curso: número, motivo, tiempo y puntaje. */
+function OrderBar() {
+  const m = useMessages()
+  const s = m.service
+  const symptom = useServiceStore((state) => state.sim.scenario.symptom)
+  const score = useServiceStore((state) => state.sim.session.score)
+  const restart = useServiceStore((state) => state.restart)
+  const select = useViewStore((state) => state.select)
+  const elapsed = useServiceClock()
+
+  return (
+    <div className={styles.order}>
+      <p className={styles.reason}>
+        <span className={styles.orderNumber}>
+          {s.order} {s.orderNumber}
+        </span>
+        {s.symptoms[symptom] ?? symptom}
+      </p>
+      <dl className={styles.figures}>
+        <div>
+          <dt>{s.time}</dt>
+          <dd>{formatTime(elapsed)}</dd>
+        </div>
+        <div>
+          <dt>{s.score}</dt>
+          <dd>{score}</dd>
+        </div>
+      </dl>
+      <button
+        type="button"
+        className={styles.restart}
+        onClick={() => {
+          select(null)
+          restart()
+        }}
+      >
+        {s.restart}
+      </button>
     </div>
   )
 }
@@ -56,11 +117,15 @@ export function App() {
           </svg>
           {m.app.name}
         </h1>
+        <OrderBar />
         <LanguageSwitch />
       </header>
       <main className={styles.work}>
-        <PartList />
-        <Stage />
+        <Sidebar />
+        <div className={styles.bench}>
+          <Stage />
+          <ToolTray />
+        </div>
         <PartCard />
       </main>
     </div>
